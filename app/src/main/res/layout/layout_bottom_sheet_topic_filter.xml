@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@android:color/white"
+    android:orientation="vertical"
+    android:padding="18dp">
+
+    <View
+        android:layout_width="40dp"
+        android:layout_height="4dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="12dp"
+        android:background="#D1D5DB" />
+
+    <!-- Başlık + Minimalist "Tümü" Kutusu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvFilterSheetTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Konu Seçimi"
+            android:textColor="#111827"
+            android:textSize="19sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/btnSelectAllExam"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="#F3F4F6"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="✓ Tümü"
+            android:textColor="#374151"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 1. SINAV TÜRÜ (KPSS | AGS) -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="12dp"
+        app:cardBackgroundColor="#F3F4F6"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeWidth="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="horizontal"
+            android:padding="3dp">
+
+            <TextView
+                android:id="@+id/tabExamKpss"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="#6D28D9"
+                android:gravity="center"
+                android:text="✓ KPSS"
+                android:textColor="@android:color/white"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabExamAgs"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="AGS"
+                android:textColor="#4B5563"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tabExamAll"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="Tümü"
+                android:textColor="#4B5563"
+                android:textSize="12.5sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- 2. DERSLER + Minimalist Ders "Tümü" Kutusu -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Dersler"
+            android:textColor="#111827"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvSubjectCountLabel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:text=""
+            android:textColor="#9CA3AF"
+            android:textSize="11sp" />
+
+        <TextView
+            android:id="@+id/btnSelectAllSubject"
+            android:layout_width="wrap_content"
+            android:layout_height="28dp"
+            android:background="#EDE9FE"
+            android:gravity="center"
+            android:paddingHorizontal="10dp"
+            android:text="✓ Dersin Tümü"
+            android:textColor="#6D28D9"
+            android:textSize="11sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/containerSubjectChips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal" />
+    </HorizontalScrollView>
+
+    <!-- 3. HİYERARŞİK KONU & ALT BAŞLIK LİSTESİ -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvSubtopics"
+        android:layout_width="match_parent"
+        android:layout_height="260dp"
+        android:layout_marginTop="8dp" />
+
+    <!-- 4. SORU SAYISI SLIDER -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvSliderQuestionLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="25 Soru"
+            android:textColor="#111827"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.slider.Slider
+            android:id="@+id/sliderQuestionCount"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:stepSize="5.0"
+            android:value="25.0"
+            android:valueFrom="5.0"
+            android:valueTo="100.0"
+            app:thumbColor="#6D28D9"
+            app:trackColorActive="#6D28D9"
+            app:trackColorInactive="#E5E7EB" />
+    </LinearLayout>
+
+    <!-- 5. ONLINE ODA KAPASİTE SEÇİCİ -->
+    <LinearLayout
+        android:id="@+id/layoutOnlineCapacityRow"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Kapasite:"
+            android:textColor="#111827"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pillCap2"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginEnd="6dp"
+            android:background="#EDE9FE"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="✓ 2 Kişi"
+            android:textColor="#6D28D9"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pillCap4"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:layout_marginEnd="6dp"
+            android:background="#F3F4F6"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="4 Kişi"
+            android:textColor="#4B5563"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/pillCap8"
+            android:layout_width="wrap_content"
+            android:layout_height="30dp"
+            android:background="#F3F4F6"
+            android:gravity="center"
+            android:paddingHorizontal="12dp"
+            android:text="8 Kişi"
+            android:textColor="#4B5563"
+            android:textSize="11.5sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+    <!-- 6. ÖZET VE BAŞLAT -->
+    <TextView
+        android:id="@+id/tvSelectedPoolBadge"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:text="3 Alt Başlık • 30 Soru"
+        android:textColor="#047857"
+        android:textSize="11.5sp"
+        android:textStyle="bold" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnConfirmStartOrCreate"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="6dp"
+        android:backgroundTint="#6D28D9"
+        android:text="Başlat  →"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="15sp"
+        android:textStyle="bold"
+        app:cornerRadius="26dp" />
+
+</LinearLayout>

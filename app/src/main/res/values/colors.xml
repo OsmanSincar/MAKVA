@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="bg_screen">#F8FAFC</color>
+    <color name="primary_purple">#6C4CE8</color>
+    <color name="primary_purple_light">#EDE8FD</color>
+    <color name="text_dark">#1E293B</color>
+    <color name="text_muted">#64748B</color>
+    <color name="streak_orange">#F97316</color>
+    <color name="streak_orange_bg">#FFF7ED</color>
+    <color name="warning_yellow_bg">#FEF9C3</color>
+    <color name="warning_yellow_text">#854D0E</color>
+    <color name="card_white">#FFFFFF</color>
+    <color name="divider_color">#F1F5F9</color>
+</resources>

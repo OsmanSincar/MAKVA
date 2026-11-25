@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.makva.ui.DashboardFragment"
+        android:label="Ana Sayfa"
+        tools:layout="@layout/fragment_dashboard">
+        <action
+            android:id="@+id/action_dashboardFragment_to_flashcardArenaFragment"
+            app:destination="@id/flashcardArenaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/arenaFragment"
+        android:name="com.example.makva.ui.ArenaFragment"
+        android:label="Arena"
+        tools:layout="@layout/fragment_arena">
+        <action
+            android:id="@+id/action_arenaFragment_to_testArenaFragment"
+            app:destination="@id/testArenaFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/analyticsFragment"
+        android:name="com.example.makva.ui.AnalyticsFragment"
+        android:label="Analizler"
+        tools:layout="@layout/fragment_analytics" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.makva.ui.ProfileFragment"
+        android:label="Profil"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/flashcardArenaFragment"
+        android:name="com.example.makva.ui.FlashcardArenaFragment"
+        android:label="Çalışma Alanı"
+        tools:layout="@layout/fragment_flashcard_arena" />
+
+    <fragment
+        android:id="@+id/testArenaFragment"
+        android:name="com.example.makva.ui.TestArenaFragment"
+        android:label="Test Arenası"
+        tools:layout="@layout/fragment_test_arena" />
+
+    <fragment
+        android:id="@+id/authFragment"
+        android:name="com.example.makva.ui.AuthFragment"
+        android:label="Bulut Hesabı"
+        tools:layout="@layout/fragment_auth" />
+
+    <fragment
+        android:id="@+id/multiplayerLobbyFragment"
+        android:name="com.example.makva.ui.MultiplayerLobbyFragment"
+        android:label="Online Lobi"
+        tools:layout="@layout/fragment_multiplayer_lobby" />
+
+    <fragment
+        android:id="@+id/testResultFragment"
+        android:name="com.example.makva.ui.TestResultFragment"
+        android:label="Sonuç Ekranı"
+        tools:layout="@layout/fragment_test_result" />
+
+</navigation>

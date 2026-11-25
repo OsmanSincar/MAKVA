@@ -1,0 +1,26 @@
+# Android Studio and Gradle
+.gradle/
+.kotlin/
+**/build/
+.idea/
+*.iml
+local.properties
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local Firebase configuration (contains project-specific identifiers)
+app/google-services.json
+
+# Signing keys and local secrets
+*.jks
+*.keystore
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

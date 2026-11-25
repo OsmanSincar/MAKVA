@@ -1,0 +1,92 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "user_directory": {
+      ".read": "auth != null",
+      "$uid": {
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "invite_codes": {
+      ".read": "auth != null",
+      "$code": {
+        ".write": "auth != null && ((newData.exists() && newData.val() == auth.uid) || (!newData.exists() && data.val() == auth.uid))"
+      }
+    },
+    "friends": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "$friendUid": {
+          ".write": "auth != null && (auth.uid == $uid || auth.uid == $friendUid)"
+        }
+      }
+    },
+    "invitations": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "$inviteId": {
+          ".write": "auth != null && (( !newData.exists() && (auth.uid == $uid || data.child('fromUid').val() == auth.uid)) || (newData.exists() && newData.child('fromUid').val() == auth.uid))"
+        }
+      }
+    },
+    "invitations_sent": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "friend_requests": {
+      "$uid": {
+        ".read": "auth != null && auth.uid == $uid",
+        ".write": "auth != null && auth.uid == $uid && !newData.exists()",
+        "$fromUid": {
+          ".write": "auth != null && ((auth.uid == $fromUid && newData.exists() && newData.child('fromUid').val() == auth.uid) || (auth.uid == $uid && !newData.exists()))"
+        }
+      }
+    },
+    "friend_requests_sent": {
+      "$fromUid": {
+        ".read": "auth != null && auth.uid == $fromUid",
+        ".write": "auth != null && auth.uid == $fromUid && !newData.exists()",
+        "$toUid": {
+          ".write": "auth != null && (auth.uid == $fromUid || (auth.uid == $toUid && !newData.exists()))"
+        }
+      }
+    },
+    "chats": {
+      "$chatId": {
+        ".read": "auth != null && ($chatId.beginsWith(auth.uid + '_') || $chatId.endsWith('_' + auth.uid))",
+        ".write": "auth != null && !newData.exists() && ($chatId.beginsWith(auth.uid + '_') || $chatId.endsWith('_' + auth.uid))",
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && ($chatId.beginsWith(auth.uid + '_') || $chatId.endsWith('_' + auth.uid)) && ((newData.exists() && newData.child('senderUid').val() == auth.uid) || (!newData.exists() && data.child('senderUid').val() == auth.uid))"
+          }
+        }
+      }
+    },
+    "rooms": {
+      ".read": "auth != null",
+      "$roomId": {
+        ".read": "auth != null",
+        ".write": "auth != null && ((!data.exists() && newData.child('hostUid').val() == auth.uid) || (data.exists() && data.child('hostUid').val() == auth.uid && (!newData.exists() || newData.child('hostUid').val() == auth.uid)))",
+        "players": {
+          "$playerUid": {
+            ".write": "auth != null && (auth.uid == data.parent().parent().child('hostUid').val() || (auth.uid == $playerUid && ((!newData.exists() && data.exists()) || (!data.exists() && newData.exists() && data.parent().parent().child('status').val() == 'waiting' && data.parent().numChildren() < data.parent().parent().child('capacity').val()) || (data.exists() && newData.exists() && data.parent().parent().child('status').val() == 'started'))))",
+            ".validate": "auth.uid == data.parent().parent().child('hostUid').val() || (newData.exists() && ((data.exists() && data.val() == newData.val()) || (!data.exists() && auth.uid == $playerUid && newData.child('uid').val() == auth.uid) || (auth.uid == $playerUid && newData.child('uid').val() == auth.uid && newData.child('answeredQuestionIndex').val() > data.child('answeredQuestionIndex').val() && newData.child('answeredQuestionIndex').val() == data.parent().parent().child('gameState/currentQuestionIndex').val() && newData.child('score').val() >= data.child('score').val() && newData.child('score').val() <= data.child('score').val() + 60)) || (!newData.exists() && auth.uid == $playerUid))"
+          }
+        },
+        "gameState": {
+          ".write": "auth != null && data.parent().child('hostUid').val() == auth.uid"
+        },
+        "messages": {
+          "$messageId": {
+            ".write": "auth != null && data.parent().parent().child('players').child(auth.uid).exists() && newData.child('senderUid').val() == auth.uid"
+          }
+        }
+      }
+    }
+  }
+}
