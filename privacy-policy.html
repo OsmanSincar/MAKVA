@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>MAKVA — Gizlilik Politikası</title>
+    <title>MAKVA — Gizlilik Politikası ve KVKK Aydınlatma Metni</title>
     <style>
         :root {
             --bg: #f8f9fe;
@@ -110,26 +110,32 @@
 </head>
 <body>
     <main class="container">
-        <span class="badge">MAKVA Mobil Uygulaması</span>
-        <h1>Gizlilik Politikası</h1>
+        <span class="badge">MAKVA Mobil Uygulaması · 6698 Sayılı KVKK Uyumu</span>
+        <h1>Gizlilik Politikası ve KVKK Aydınlatma Metni</h1>
         <div class="meta">
-            <div><strong>Son Güncelleme:</strong> 27 Kasım 2026</div>
+            <div><strong>Son Güncelleme:</strong> 4 Aralık 2026</div>
             <div><strong>Uygulama Paket Adı:</strong> com.osmansincar.makva</div>
-            <div><strong>Geliştirici / Veri Sorumlusu:</strong> Osman Sincar</div>
+            <div><strong>Veri Sorumlusu:</strong> Osman Sincar</div>
             <div><strong>İletişim E-postası:</strong> <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a></div>
         </div>
 
         <p>
             MAKVA, KPSS ve AGS sınavlarına hazırlık sürecini desteklemek amacıyla çalışma kartları, konu bazlı testler,
             ilerleme analizleri ve isteğe bağlı çevrimiçi arkadaşlık/çok oyunculu düello özellikleri sunan bir Android uygulamasıdır.
-            Bu gizlilik politikası, uygulamayı kullanırken hangi verilerin nasıl işlendiğini ve haklarınızı açıklar.
+            İşbu Gizlilik Politikası ve 6698 sayılı Kişisel Verilerin Korunması Kanunu ("KVKK") Aydınlatma Metni,
+            uygulamayı kullanırken kişisel verilerinizin hangi amaçlarla, hangi hukuki sebeplerle işlendiğini ve haklarınızı açıklar.
         </p>
 
-        <h2>1. İşlenen Veriler</h2>
+        <h2>1. İşlenen Kişisel Veriler</h2>
         <ul>
             <li>
                 <strong>Hesap ve Kimlik Bilgileri:</strong> E-posta veya Google ile giriş yaptığınızda Firebase Authentication
                 üzerinden e-posta adresiniz, benzersiz kullanıcı kimliğiniz (UID) ve görünen adınız işlenir.
+            </li>
+            <li>
+                <strong>Profil Fotoğrafı ve Profil Bilgileri:</strong> İsteğe bağlı olarak yüklediğiniz profil fotoğrafı
+                (Firebase Storage), kullanıcı adınız, kısa biyografiniz, sınav hedefiniz, hedef yıl/puan bilginiz ve seçtiğiniz avatar
+                bilgisi profilinizde saklanır.
             </li>
             <li>
                 <strong>Çalışma ve İlerleme Verileri:</strong> Çalışma kartı tekrarları, çözülen sorular, sınav hedefi, puanlar
@@ -137,24 +143,40 @@
                 cihazlar arası eşitleme için Firebase Cloud Firestore üzerinde tutulur.
             </li>
             <li>
-                <strong>Sosyal ve Çok Oyunculu Veriler:</strong> İsteğe bağlı arkadaş ekleme, davet kodu, çevrimiçi durumu,
+                <strong>Sosyal, Sohbet ve Çok Oyunculu Veriler:</strong> İsteğe bağlı arkadaş ekleme, davet kodu, çevrimiçi durumu,
                 arkadaşlık/düello davetleri, sohbet mesajları ve çok oyunculu oda verileri Firebase Realtime Database aracılığıyla işlenir.
             </li>
             <li>
-                <strong>Analiz ve Hata Kayıtları:</strong> Uygulamanın kararlılığını sağlamak ve hataları düzeltmek için
-                Firebase Analytics ile Firebase Crashlytics SDK'ları kullanılır. Bu kapsamda uygulama içi etkileşim olayları,
-                cihaz/işletim sistemi bilgileri ve çökme kayıtları işlenebilir.
+                <strong>Tek Cihaz Oturum Güvenliği Verisi:</strong> Hesabınıza başka bir cihazdan yetkisiz veya eşzamanlı giriş
+                yapıldığında önceki cihazın oturumunu sonlandırmak amacıyla cihazınızda rastgele üretilen bir aktif oturum kimliği
+                (<code>activeSessionId</code>) işlenir.
+            </li>
+            <li>
+                <strong>Kararlılık ve Çökme Kayıtları:</strong> Uygulamadaki hataları tespit etmek ve kararlılığı artırmak amacıyla
+                Firebase Crashlytics aracılığıyla cihaz/işletim sistemi sürümü ve teknik çökme izleri (stack trace) işlenir.
             </li>
         </ul>
+        <div class="highlight">
+            <strong>Reklam Kimliği (AD_ID) ve Reklam Ağları Hakkında:</strong><br>
+            MAKVA, Google Advertising ID (<code>AD_ID</code>) toplamaz, kullanıcı davranışlarını reklam amaçlı profillemez ve
+            verilerinizi üçüncü taraf reklam ağlarıyla paylaşmaz veya satmaz.
+        </div>
 
-        <h2>2. Verilerin Kullanım Amaçları</h2>
+        <h2>2. İşleme Amaçları ve Hukuki Sebepler (KVKK md. 5)</h2>
         <ul>
-            <li>Kullanıcı hesabını doğrulama ve çalışma verilerini bulutta yedekleme</li>
-            <li>Kişisel çalışma istatistiklerini ve sınav ilerlemesini görüntüleme</li>
-            <li>Arkadaşlık, oda daveti, sohbet ve çok oyunculu yarışma özelliklerini çalıştırma</li>
-            <li>Performansı izleme, çökmeleri tespit etme ve uygulama kalitesini iyileştirme</li>
+            <li>
+                <strong>Sözleşmenin Kurulması ve İfası (KVKK md. 5/2-c):</strong> Üyelik oluşturulması, oturum açma, bulut yedekleme,
+                çalışma istatistiklerinin eşitlenmesi, arkadaşlık, sohbet ve çok oyunculu yarışma özelliklerinin çalıştırılması.
+            </li>
+            <li>
+                <strong>Veri Sorumlusunun Meşru Menfaati (KVKK md. 5/2-f):</strong> Tek aktif oturum güvenliğinin sağlanması,
+                suistimalin önlenmesi, uygulama performansının ve çökme kararlılığının iyileştirilmesi.
+            </li>
+            <li>
+                <strong>Açık Rıza (KVKK md. 5/1):</strong> İsteğe bağlı profil fotoğrafı yükleme ve bildirim izinleri gibi
+                kullanıcı tercihine bağlı özelliklerin işletilmesi.
+            </li>
         </ul>
-        <p>MAKVA, kullanıcı verilerini üçüncü taraf reklam ağlarına satmaz veya reklam amacıyla paylaşmaz.</p>
 
         <h2>3. Veri Saklama ve Hesap / Veri Silme</h2>
         <p>
@@ -162,33 +184,51 @@
             saklanır. Bulut ortamında saklanan veriler, hesabınızı silene kadar tutulur.
         </p>
         <div class="highlight">
-            <strong>Uygulama İçi Hesap ve Veri Silme:</strong><br>
+            <strong>Uygulama İçi Kalıcı Hesap ve Veri Silme:</strong><br>
             Uygulama içinde <strong>Profil &rarr; Hesap Ayarları (Bulut Yedekleme) &rarr; Hesap ve Gizlilik Yönetimi &rarr;
-            Hesabımı ve Verilerimi Kalıcı Olarak Sil</strong> adımlarını izleyerek Firebase hesabınızı ve ilişkili bulut/yerel
-            verilerinizi kalıcı olarak silebilirsiniz.
+            Hesabımı Kalıcı Olarak Sil</strong> adımlarını izleyerek Firebase Authentication hesabınızı, Cloud Firestore yedeklerinizi,
+            Realtime Database üzerindeki profil/sosyal/sohbet verilerinizi, Firebase Storage profil fotoğrafınızı ve cihazınızdaki
+            yerel verileri kalıcı olarak silebilirsiniz.
         </div>
         <p>
             Uygulamaya erişiminizin olmadığı durumlarda hesap veya veri silme taleplerinizi kayıtlı e-posta adresinizle
             <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a> adresine iletebilirsiniz.
         </p>
 
-        <h2>4. Üçüncü Taraf Hizmet Sağlayıcılar</h2>
+        <h2>4. Üçüncü Taraf Hizmet Sağlayıcılar ve Yurt Dışına Veri Aktarımı (KVKK md. 9)</h2>
         <p>
-            Kimlik doğrulama, bulut veritabanı, analiz ve çökme raporlaması Google Firebase hizmetleri üzerinden sağlanır.
-            Bu servisler kendi gizlilik ve güvenlik politikaları çerçevesinde çalışır.
+            MAKVA, kimlik doğrulama, bulut veritabanı, dosya depolama ve çökme raporlama altyapısı için Google LLC tarafından sağlanan
+            <strong>Google Firebase</strong> (Firebase Authentication, Cloud Firestore, Realtime Database — Avrupa/Belçika,
+            Firebase Storage ve Crashlytics) hizmetlerini kullanmaktadır. Bu altyapıların küresel doğası gereği verileriniz
+            KVKK'nın 9. maddesinde öngörülen güvenceler çerçevesinde yurt dışında (AB ve ABD) bulunan sunucularda barındırılabilir.
         </p>
 
-        <h2>5. Çocukların Gizliliği</h2>
+        <h2>5. KVKK Madde 11 Kapsamındaki Haklarınız</h2>
+        <p>6698 sayılı KVKK'nın 11. maddesi uyarınca veri sorumlusu Osman Sincar'a başvurarak;</p>
+        <ul>
+            <li>Kişisel verilerinizin işlenip işlenmediğini öğrenme ve işlenmişse buna ilişkin bilgi talep etme,</li>
+            <li>İşleme amacını ve bunların amacına uygun kullanılıp kullanılmadığını öğrenme,</li>
+            <li>Yurt içinde veya yurt dışında aktarıldığı üçüncü kişileri bilme,</li>
+            <li>Eksik veya yanlış işlenmiş olması hâlinde düzeltilmesini ve şartları oluştuğunda silinmesini/yok edilmesini isteme,</li>
+            <li>Otomatik sistemlerle analiz edilmesine ve kanuna aykırı işleme nedeniyle zarara uğramanız hâlinde tazminat talep etme</li>
+        </ul>
+        <p>
+            haklarına sahipsiniz. Başvurularınızı <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a> adresine
+            iletebilirsiniz; ayrıca Kişisel Verileri Koruma Kurulu'na şikâyette bulunma hakkınız saklıdır.
+        </p>
+
+        <h2>6. Çocukların Gizliliği</h2>
         <p>
             MAKVA 13 yaşın altındaki çocuklara yönelik tasarlanmamıştır. Bir çocuğa ait kişisel verilerin ebeveyn izni
             olmaksızın işlendiğini düşünüyorsanız <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a>
             üzerinden bizimle iletişime geçebilirsiniz.
         </p>
 
-        <h2>6. Değişiklikler ve İletişim</h2>
+        <h2>7. Değişiklikler ve İletişim</h2>
         <p>
-            Bu gizlilik politikası gerektiğinde güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır. Sorularınız için
-            <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a> adresinden Osman Sincar ile iletişime geçebilirsiniz.
+            Bu gizlilik politikası ve aydınlatma metni gerektiğinde güncellenebilir. Güncel sürüm her zaman bu sayfada yayımlanır.
+            Tüm sorularınız için <a href="mailto:osmansincar6866@gmail.com">osmansincar6866@gmail.com</a> adresinden Osman Sincar ile
+            iletişime geçebilirsiniz.
         </p>
 
         <footer>
